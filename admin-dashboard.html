@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review RENTME unit requests and monitor rental activity.">
+    <title>Admin Control Room | RENTME</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body class="admin-dashboard-body">
+    <a class="skip-link" href="#admin-main">Skip to dashboard</a>
+    <div class="admin-shell">
+        <aside class="admin-rail" aria-label="Admin navigation">
+            <a class="admin-brand" href="index.html"><span class="admin-brand-mark">R</span><span>RENTME<small>OPERATIONS</small></span></a>
+            <p class="admin-rail-label">WORKSPACE</p>
+            <nav class="admin-rail-nav">
+                <a class="is-current" href="#admin-overview"><span>01</span>Overview</a>
+                <a href="#unit-requests"><span>02</span>Unit approvals</a>
+                <a href="#lease-status"><span>03</span>Rental activity</a>
+                <a href="#community-feedback"><span>04</span>Reviews</a>
+                <a href="#account-management"><span>05</span>Accounts</a>
+            </nav>
+            <div class="admin-rail-bottom">
+                <a href="index.html">← Public website</a>
+                <a id="logout-nav" href="index.html" hidden>Sign out</a>
+                <p>SECURE ADMIN WORKSPACE</p>
+            </div>
+        </aside>
+
+        <div class="admin-workspace">
+            <header class="admin-topbar">
+                <div><p>RENTME / ADMINISTRATION</p><span>Housing operations</span></div>
+                <span class="admin-live-indicator"><i></i> Browser prototype</span>
+            </header>
+
+            <main id="admin-main" class="admin-main" tabindex="-1" data-admin-only hidden>
+                <section id="admin-overview" class="admin-intro">
+                    <div><p class="admin-kicker">CONTROL ROOM · <span id="admin-date"></span></p><h1>Good day, admin.</h1><p>Review incoming homes and keep an eye on active student rentals.</p></div>
+                    <div class="admin-intro-mark" aria-hidden="true">⌂</div>
+                </section>
+
+                <p class="admin-demo-notice">Admin access and records are prototype-only and stored in this browser. They are not shared across devices.</p>
+                <p class="api-error-banner" id="admin-action-status" role="alert" hidden></p>
+
+                <section class="admin-metrics" aria-label="Operations summary">
+                    <article class="admin-metric"><span>Awaiting unit review</span><strong id="metric-unit-requests">0</strong><small>Owner submissions</small></article>
+                    <article class="admin-metric"><span>Pending student requests</span><strong id="metric-rental-requests">0</strong><small>Rentals and reservations</small></article>
+                    <article class="admin-metric"><span>Active rented units</span><strong id="metric-rented-units">0</strong><small>Current tenants</small></article>
+                    <article class="admin-metric"><span>Unpaid payments</span><strong id="metric-unpaid-rent">0</strong><small>Rent and reservation fees</small></article>
+                </section>
+
+                <section id="unit-requests" class="admin-section">
+                    <header class="admin-section-heading"><div><p class="admin-kicker">INCOMING INVENTORY</p><h2>Unit approval queue</h2></div><span class="admin-section-count" id="unit-request-count">0 pending</span></header>
+                    <div class="admin-request-list" id="admin-request-list" aria-live="polite"></div>
+                </section>
+
+                <section id="lease-status" class="admin-section">
+                    <header class="admin-section-heading"><div><p class="admin-kicker">TENANCY</p><h2>Rental &amp; reservation activity</h2></div><a href="owner-dashboard.html">Owner view ↗</a></header>
+                    <div class="admin-table-wrap" id="admin-rental-table"></div>
+                </section>
+
+                <section id="community-feedback" class="admin-section">
+                    <header class="admin-section-heading"><div><p class="admin-kicker">COMMUNITY</p><h2>Website reviews</h2></div><span class="admin-section-count" id="review-count">0 reviews</span></header>
+                    <div class="admin-review-list" id="admin-review-list"></div>
+                </section>
+                <section id="account-management" class="admin-section">
+                    <header class="admin-section-heading"><div><p class="admin-kicker">ACCESS</p><h2>Account management</h2></div><span class="admin-section-count" id="account-count">0 accounts</span></header>
+                    <div class="admin-table-wrap" id="admin-account-table"></div>
+                </section>
+                <footer class="admin-footer">RENTME Admin Control Room <span>Browser storage · Prototype</span></footer>
+            </main>
+        </div>
+    </div>
+    <script src="rentme-data.js?v=1"></script>
+    <script src="admin-dashboard.js?v=2"></script>
+    <script src="auth.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Log in to your RENTME account.">
+    <meta name="theme-color" content="#1A428A">
+    <title>Login | RENTME</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html#home" aria-label="RENTME home">
+                <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M5.5 22.2 24 7l18.5 15.2M11 20v20h26V20M20 40V27h8v13" />
+                </svg>
+                <span class="brand-wordmark">
+                    <strong>RENTME</strong>
+                    <small>Your Budget, Your Place.</small>
+                </span>
+            </a>
+            <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="findlodging.html">Find Lodging</a>
+                <a class="nav-link" href="aboutus.html">About Us</a>
+                <a class="nav-link" href="tips.html">Tips for Students</a>
+                <a class="nav-link" href="contact.html">Contact Us</a>
+                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link is-current" href="login.html" aria-current="page">Log In</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <a class="mobile-bottom-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8M9.5 20v-6h5v6"/></svg><span>Home</span></a>
+        <a class="mobile-bottom-link" href="findlodging.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5"/></svg><span>Find</span></a>
+        <a class="mobile-bottom-link" href="aboutus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.3v.2"/></svg><span>About</span></a>
+        <button class="mobile-bottom-link" id="mobile-more-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Menu</span></button>
+    </nav>
+
+    <main class="login-page" id="main-content" tabindex="-1">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="login-house" href="index.html#home" aria-label="RENTME home">
+                <svg viewBox="0 0 64 56" aria-hidden="true">
+                    <path d="M5 26 32 5l27 21M12 23v28h40V23M25 51V34h14v17M23 23h6v6h-6zM35 23h6v6h-6z" />
+                </svg>
+            </a>
+            <h1 id="login-title">Welcome Back!</h1>
+            <p class="login-subtitle" id="login-subtitle">Log in to your RENTME account</p>
+            <p class="login-demo-note">Prototype accounts are simulated and stored in this browser only. Passwords are not saved or verified; do not enter a password you use elsewhere.</p>
+            <p class="api-error-banner" id="auth-status" role="status" aria-live="polite" hidden></p>
+
+            <div class="account-type-select" role="group" aria-label="Account type">
+                <button class="auth-tab is-active" id="student-account" type="button" aria-pressed="true">Student</button>
+                <button class="auth-tab" id="landlord-account" type="button" aria-pressed="false">Homeowner / Landlord</button>
+                <button class="auth-tab" id="admin-account" type="button" aria-pressed="false">Admin</button>
+            </div>
+
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form">Log In</button>
+                <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form">Register</button>
+            </div>
+
+            <form class="login-form" id="login-form" action="index.html" method="get" role="tabpanel" aria-labelledby="login-tab">
+                <label class="login-field">
+                    Email Address
+                    <input id="login-email" type="email" autocomplete="username" placeholder="you@example.com" required>
+                </label>
+                <label class="login-field">
+                    Password
+                    <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                </label>
+                <div class="login-options">
+                    <label><input id="remember-me" type="checkbox" checked> Remember Me</label>
+                    <a href="mailto:rentme.info@gmail.com?subject=Password%20reset%20assistance">Forgot Password?</a>
+                </div>
+                <button class="login-submit" id="login-submit-button" type="submit">Log In</button>
+            </form>
+
+            <form class="login-form" id="register-form" action="index.html" method="get" role="tabpanel" aria-labelledby="register-tab" hidden>
+                <label class="login-field">
+                    Full Name
+                    <input id="register-name" type="text" autocomplete="name" placeholder="Your full name" required>
+                </label>
+                <label class="login-field">
+                    Email Address
+                    <input id="register-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                </label>
+                <label class="login-field">
+                    Phone (optional)
+                    <input id="register-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Your contact number">
+                </label>
+                <label class="login-field">
+                    Password
+                    <input id="register-password" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters" required>
+                </label>
+                <label class="login-field">
+                    Confirm Password
+                    <input id="register-confirm-password" type="password" autocomplete="new-password" minlength="10" placeholder="Re-enter your password" required>
+                </label>
+                <button class="login-submit" id="register-submit-button" type="submit">Register</button>
+            </form>
+
+            <p class="login-help">Need help? <a href="index.html#contact">Contact us</a>.</p>
+        </section>
+    </main>
+
+    <footer class="lodging-footer">
+        <div class="section-container">
+            <span>© 2026 RENTME. All rights reserved.</span>
+            <a href="index.html#home">Find. Stay. Learn.</a>
+        </div>
+    </footer>
+
+    <script src="rentme-data.js?v=1"></script>
+    <script>
+        const loginTitle = document.querySelector("#login-title");
+        const loginSubtitle = document.querySelector("#login-subtitle");
+        const loginTab = document.querySelector("#login-tab");
+        const registerTab = document.querySelector("#register-tab");
+        const studentAccount = document.querySelector("#student-account");
+        const landlordAccount = document.querySelector("#landlord-account");
+        const adminAccount = document.querySelector("#admin-account");
+        const loginSubmitButton = document.querySelector("#login-submit-button");
+        const registerSubmitButton = document.querySelector("#register-submit-button");
+        const loginForm = document.querySelector("#login-form");
+        const registerForm = document.querySelector("#register-form");
+        const rememberMe = document.querySelector("#remember-me");
+        const returnToLodging = new URLSearchParams(window.location.search).get("returnTo") === "findlodging.html";
+        const requestedAccount = new URLSearchParams(window.location.search).get("account");
+        let accountType = ["landlord", "admin"].includes(requestedAccount) ? requestedAccount : "student";
+        let authMode = "login";
+
+        function updateAuthCopy() {
+            const isLandlord = accountType === "landlord";
+            const isAdmin = accountType === "admin";
+            const isLogin = authMode === "login";
+            loginTitle.textContent = isLogin
+                ? (isAdmin ? "Admin Dashboard Log In" : isLandlord ? "Homeowner / Landlord Log In" : "Welcome Back!")
+                : (isLandlord ? "Register as a Homeowner / Landlord" : "Create Your Account");
+            loginSubtitle.textContent = isLogin
+                ? (isAdmin ? "Sign in with the administrator account configured for this website." : isLandlord ? "Log in to continue as a property owner." : "Log in to your RENTME account")
+                : (isLandlord ? "Join RENTME as a homeowner or landlord." : "Join RENTME and find your perfect stay");
+            loginSubmitButton.textContent = isAdmin ? "Open Admin Dashboard" : isLandlord ? "Log In as Owner" : "Log In";
+            registerSubmitButton.textContent = isLandlord ? "Register as Owner" : "Register";
+        }
+
+        function setAccountType(type) {
+            accountType = type;
+            const isLandlord = type === "landlord";
+            const isAdmin = type === "admin";
+            studentAccount.classList.toggle("is-active", type === "student");
+            landlordAccount.classList.toggle("is-active", isLandlord);
+            adminAccount.classList.toggle("is-active", isAdmin);
+            studentAccount.setAttribute("aria-pressed", String(type === "student"));
+            landlordAccount.setAttribute("aria-pressed", String(isLandlord));
+            adminAccount.setAttribute("aria-pressed", String(isAdmin));
+            registerTab.hidden = isAdmin;
+            document.querySelector(".auth-tabs").classList.toggle("is-single", isAdmin);
+            if (isAdmin && authMode !== "login") setAuthMode("login");
+            updateAuthCopy();
+        }
+
+        function setAuthMode(mode) {
+            const isLogin = mode === "login";
+            authMode = mode;
+            loginForm.hidden = !isLogin;
+            registerForm.hidden = isLogin;
+            loginTab.classList.toggle("is-active", isLogin);
+            registerTab.classList.toggle("is-active", !isLogin);
+            loginTab.setAttribute("aria-selected", String(isLogin));
+            registerTab.setAttribute("aria-selected", String(!isLogin));
+            updateAuthCopy();
+        }
+
+        function showStatus(message, isError) {
+            const status = document.querySelector("#auth-status");
+            status.textContent = message;
+            status.hidden = !message;
+            status.classList.toggle("is-error", Boolean(isError));
+        }
+
+        function destination(role) {
+            if (role === "admin") return "admin-dashboard.html";
+            return returnToLodging ? "findlodging.html" : "index.html";
+        }
+
+        loginTab.addEventListener("click", () => setAuthMode("login"));
+        registerTab.addEventListener("click", () => setAuthMode("register"));
+        studentAccount.addEventListener("click", () => setAccountType("student"));
+        landlordAccount.addEventListener("click", () => setAccountType("landlord"));
+        adminAccount.addEventListener("click", () => setAccountType("admin"));
+        setAccountType(accountType);
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!loginForm.reportValidity()) return;
+            showStatus("", false);
+            loginSubmitButton.disabled = true;
+            try {
+                const result = await RentMeAPI.request("/api/auth/login", {
+                    method: "POST",
+                    body: {
+                        email: document.querySelector("#login-email").value.trim(),
+                        password: document.querySelector("#login-password").value,
+                        role: accountType === "landlord" ? "owner" : accountType,
+                        remember: rememberMe.checked
+                    }
+                });
+                window.location.href = destination(result.user.role);
+            } catch (error) {
+                showStatus(error.message, true);
+                loginSubmitButton.disabled = false;
+            }
+        });
+
+        registerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (accountType === "admin") return;
+            const password = document.querySelector("#register-password");
+            const confirmation = document.querySelector("#register-confirm-password");
+            confirmation.setCustomValidity(password.value === confirmation.value ? "" : "Passwords must match.");
+            if (!registerForm.reportValidity()) return;
+            showStatus("", false);
+            registerSubmitButton.disabled = true;
+            try {
+                const result = await RentMeAPI.request("/api/auth/register", {
+                    method: "POST",
+                    body: {
+                        name: document.querySelector("#register-name").value.trim(),
+                        email: document.querySelector("#register-email").value.trim(),
+                        phone: document.querySelector("#register-phone").value.trim(),
+                        password: password.value,
+                        role: accountType === "landlord" ? "owner" : "student"
+                    }
+                });
+                window.location.href = destination(result.user.role);
+            } catch (error) {
+                showStatus(error.message, true);
+                registerSubmitButton.disabled = false;
+            }
+        });
+
+        document.querySelector("#register-confirm-password").addEventListener("input", (event) => {
+            event.currentTarget.setCustomValidity("");
+        });
+    </script>
+    <script src="auth.js?v=6"></script>
+</body>
+</html>

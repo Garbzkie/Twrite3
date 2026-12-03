@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Find affordable lodging, boarding houses, and rooms near your school with RENTME.">
+    <meta name="theme-color" content="#1A428A">
+    <title>RENTME | Your Budget, Your Place.</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#home" aria-label="RENTME — Your Budget, Your Place">
+                <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M5.5 22.2 24 7l18.5 15.2M11 20v20h26V20M20 40V27h8v13" />
+                </svg>
+                <span class="brand-wordmark">
+                    <strong>RENTME</strong>
+                    <small>Your Budget, Your Place.</small>
+                </span>
+            </a>
+            <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+                <a class="nav-link is-current" href="index.html" aria-current="page">Home</a>
+                <a class="nav-link" href="findlodging.html">Find Lodging</a>
+                <a class="nav-link" id="owner-rent-nav" href="rent.html" hidden>Rent Out</a>
+                <a class="nav-link" href="aboutus.html">About Us</a>
+                <a class="nav-link" href="tips.html">Tips for Students</a>
+                <a class="nav-link" href="contact.html">Contact Us</a>
+                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link" id="login-nav" href="login.html">Log In</a>
+                <a class="nav-link" id="logout-nav" href="index.html" hidden>Log Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <a class="mobile-bottom-link is-active" href="index.html" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8M9.5 20v-6h5v6"/></svg>
+            <span>Home</span>
+        </a>
+        <a class="mobile-bottom-link" href="findlodging.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5"/></svg>
+            <span>Find</span>
+        </a>
+        <a class="mobile-bottom-link" href="aboutus.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.3v.2"/></svg>
+            <span>About</span>
+        </a>
+        <button class="mobile-bottom-link" id="mobile-more-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            <span>Menu</span>
+        </button>
+    </nav>
+
+    <main class="homepage-main" id="main-content" tabindex="-1">
+        <!-- Intro and primary lodging search link -->
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> A better start to student life</p>
+                    <h1 id="hero-title">
+                        FIND YOUR HOME<br>
+                        AWAY FROM HOME!
+                    </h1>
+                    <p class="hero-lead">A place to stay near school shouldn’t stretch your budget.</p>
+                    <p>RENTME helps students discover affordable rooms, boarding houses, and lodging close to campus. Compare your options, find a place that fits your needs, and feel more at home while you study.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="findlodging.html">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.4" />
+                                <path d="m15.5 15.5 4.2 4.2" />
+                            </svg>
+                            Find Your Lodging
+                        </a>
+                        <a class="button button-outline" id="owner-rent-cta" href="rent.html" hidden>Request a New Unit</a>
+                        <a class="button button-outline" href="aboutus.html">Learn More About Us</a>
+                    </div>
+                    <div class="quick-locations" aria-label="Popular lodging locations">
+                        <span>Popular nearby:</span>
+                        <a href="findlodging.html">Near UCLM</a>
+                        <a href="findlodging.html">Mandaue City</a>
+                        <a href="findlodging.html">Maguikay</a>
+                    </div>
+                    <div class="hero-trust"><span class="trust-check" aria-hidden="true">✓</span> Student-focused. Budget-conscious. Close to campus.</div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-badge visual-badge-top">
+                        <span aria-hidden="true">★</span>
+                        <div><strong>Student favorite</strong><small>Comfort near campus</small></div>
+                    </div>
+                    <img
+                        src="homepage-hero.png"
+                        alt="Modern bedroom with a navy blue bed, curtains, and a study chair"
+                        fetchpriority="high"
+                    >
+                    <div class="visual-badge visual-badge-bottom">
+                        <strong>9+</strong>
+                        <span>Places to explore</span>
+                    </div>
+                    <div class="photo-caption">
+                        <span class="caption-icon" aria-hidden="true">⌂</span>
+                        <span>
+                            <strong>Your next chapter starts here</strong>
+                            <small>Find a place that feels right.</small>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="discover-section" aria-labelledby="discover-title">
+            <div class="section-container">
+                <header class="discover-heading">
+                    <div>
+                        <p class="eyebrow">Explore your options</p>
+                        <h2 id="discover-title">A stay for every kind of student</h2>
+                    </div>
+                    <a class="discover-link" href="findlodging.html">View all lodging <span aria-hidden="true">→</span></a>
+                </header>
+
+                <div class="discover-grid">
+                    <a class="discover-card" href="findlodging.html">
+                        <img src="roomm1.jpg" alt="Student bunk bed room" loading="lazy">
+                        <span class="discover-card-tag">From ₱2,200 / month</span>
+                        <div class="discover-card-copy">
+                            <p>Shared and social</p>
+                            <h3>Student Dorm Rooms</h3>
+                            <span>Meet housemates and save on monthly rent <b aria-hidden="true">→</b></span>
+                        </div>
+                    </a>
+                    <a class="discover-card" href="findlodging.html">
+                        <img src="cozy-room.jpeg" alt="Bright and comfortable private room" loading="lazy">
+                        <span class="discover-card-tag">Quiet and private</span>
+                        <div class="discover-card-copy">
+                            <p>Make it your own</p>
+                            <h3>Private Rooms</h3>
+                            <span>A comfortable space for focus and rest <b aria-hidden="true">→</b></span>
+                        </div>
+                    </a>
+                    <a class="discover-card" href="findlodging.html">
+                        <img src="roomm4.jpeg" alt="Fully furnished study room" loading="lazy">
+                        <span class="discover-card-tag">Fully furnished</span>
+                        <div class="discover-card-copy">
+                            <p>Move-in ready</p>
+                            <h3>Units and Apartments</h3>
+                            <span>More space for independent student life <b aria-hidden="true">→</b></span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="homepage-stats" aria-label="RENTME highlights">
+                    <div><strong>9+</strong><span>Available listings</span></div>
+                    <div><strong>3</strong><span>Convenient areas</span></div>
+                    <div><strong>1</strong><span>Simple place to compare</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="rentme-data.js?v=1"></script>
+    <script src="auth.js?v=6"></script>
+</body>
+</html>

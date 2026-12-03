@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search affordable student rooms, dormitories, and apartments near your school with RENTME.">
+    <meta name="theme-color" content="#1A428A">
+    <title>Find Lodging | RENTME</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html#home" aria-label="RENTME home">
+                <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M5.5 22.2 24 7l18.5 15.2M11 20v20h26V20M20 40V27h8v13" />
+                </svg>
+                <span class="brand-wordmark">
+                    <strong>RENTME</strong>
+                    <small>Your Budget, Your Place.</small>
+                </span>
+            </a>
+            <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link is-current" href="findlodging.html" aria-current="page">Find Lodging</a>
+                <a class="nav-link" id="owner-rent-nav" href="rent.html" hidden>Request a Unit</a>
+                <a class="nav-link" href="aboutus.html">About Us</a>
+                <a class="nav-link" href="tips.html">Tips for Students</a>
+                <a class="nav-link" href="contact.html">Contact Us</a>
+                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link" id="login-nav" href="login.html">Log In</a>
+                <a class="nav-link" id="logout-nav" href="index.html" hidden>Log Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <a class="mobile-bottom-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8M9.5 20v-6h5v6"/></svg><span>Home</span></a>
+        <a class="mobile-bottom-link is-active" href="findlodging.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5"/></svg><span>Find</span></a>
+        <a class="mobile-bottom-link" href="aboutus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.3v.2"/></svg><span>About</span></a>
+        <button class="mobile-bottom-link" id="mobile-more-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Menu</span></button>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+        <section class="lodging-page" aria-labelledby="lodging-title">
+            <div class="section-container">
+                <header class="lodging-heading">
+                    <p class="eyebrow">A place that fits your student life</p>
+                    <h1 id="lodging-title">Find Your Perfect Stay</h1>
+                    <p>Search affordable rooms close to school and the things you need every day.</p>
+                </header>
+
+                <form class="lodging-search" id="lodging-search">
+                    <label class="search-field">
+                        <span>Location</span>
+                        <select name="location" aria-label="Choose a location">
+                            <option value="">All locations</option>
+                            <option value="mandaue city">Mandaue City</option>
+                            <option value="maguikay">Maguikay</option>
+                            <option value="near uclm">Near UCLM</option>
+                            <option value="ctu main plaza independencia">CTU Main (near Plaza Independencia)</option>
+                        </select>
+                    </label>
+                    <label class="search-field">
+                        <span>Check-in</span>
+                        <input type="date" name="checkin" aria-label="Check-in date">
+                    </label>
+                    <label class="search-field">
+                        <span>Check-out</span>
+                        <input type="date" name="checkout" aria-label="Check-out date">
+                    </label>
+                    <button class="button button-primary search-submit" type="submit">Search</button>
+                </form>
+
+                <div class="lodging-layout">
+                    <aside class="lodging-filters" aria-label="Filter lodging">
+                        <h2>Filters</h2>
+                        <fieldset>
+                            <legend>Price Range</legend>
+                            <label><input type="checkbox" name="price" value="0-3000" form="lodging-search"> ₱1,000 – ₱3,000</label>
+                            <label><input type="checkbox" name="price" value="3001-5000" form="lodging-search"> ₱3,001 – ₱5,000</label>
+                            <label><input type="checkbox" name="price" value="5001-99999" form="lodging-search"> ₱5,001+</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Room Type</legend>
+                            <label><input type="checkbox" name="type" value="single" form="lodging-search"> Single Room</label>
+                            <label><input type="checkbox" name="type" value="shared" form="lodging-search"> Shared Room</label>
+                            <label><input type="checkbox" name="type" value="unit" form="lodging-search"> Unit / Apartment</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Amenities</legend>
+                            <label><input type="checkbox" name="amenity" value="wifi" form="lodging-search"> Wi-Fi</label>
+                            <label><input type="checkbox" name="amenity" value="ac" form="lodging-search"> AC</label>
+                            <label><input type="checkbox" name="amenity" value="laundry" form="lodging-search"> Laundry</label>
+                        </fieldset>
+                        <button class="clear-filters" type="reset" form="lodging-search">Clear filters</button>
+                    </aside>
+
+                    <div class="lodging-results" aria-live="polite">
+                        <p class="results-count" id="results-count">Places to explore</p>
+                        <article class="lodging-card" data-listing-id="student-dormitory" data-location="near uclm" data-map-query="Near UCLM, Cebu, Philippines" data-price="2500" data-type="shared" data-amenities="wifi laundry">
+                            <img src="roomm1.jpg" alt="Shared bunk bed room with a study space" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title">
+                                    <div>
+                                        <h2>Bunk Bed Student Room</h2>
+                                        <p class="listing-location"><span aria-hidden="true">⌖</span> Near UCLM</p>
+                                        <p class="listing-rating" aria-label="Rated 4.5 out of 5">★★★★★ <span>(4.5)</span></p>
+                                    </div>
+                                    <p class="listing-price">₱2,500 <span>/mo</span></p>
+                                </div>
+                                <div class="listing-actions">
+                                    <button class="reserve-room-button" type="button">Request to Rent</button>
+                                    <button class="reserve-listing-button" type="button">Reserve</button>
+                                    <button class="listing-details-button" type="button">View Details</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="cozy-room" data-location="mandaue city" data-map-query="Mandaue City, Cebu, Philippines" data-price="3000" data-type="single" data-amenities="wifi ac">
+                            <img src="cozy-room.jpeg" alt="Bright empty bedroom with an attic ceiling and wood floors" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title">
+                                    <div>
+                                        <h2>Attic-Style Wood-Floor Room</h2>
+                                        <p class="listing-location"><span aria-hidden="true">⌖</span> Mandaue City</p>
+                                        <p class="listing-rating" aria-label="Rated 4.3 out of 5">★★★★★ <span>(4.3)</span></p>
+                                    </div>
+                                    <p class="listing-price">₱3,000 <span>/mo</span></p>
+                                </div>
+                                <div class="listing-actions">
+                                    <button class="reserve-room-button" type="button">Request to Rent</button>
+                                    <button class="reserve-listing-button" type="button">Reserve</button>
+                                    <button class="listing-details-button" type="button">View Details</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="affordable-stay" data-location="maguikay" data-map-query="Maguikay, Mandaue City, Cebu, Philippines" data-price="3200" data-type="single" data-amenities="wifi laundry">
+                            <img src="affordable-stay.png" alt="Empty room with hardwood floors and large windows" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title">
+                                    <div>
+                                        <h2>Sunlit Hardwood Room</h2>
+                                        <p class="listing-location"><span aria-hidden="true">⌖</span> Maguikay</p>
+                                        <p class="listing-rating" aria-label="Rated 4.2 out of 5">★★★★★ <span>(4.2)</span></p>
+                                    </div>
+                                    <p class="listing-price">₱3,200 <span>/mo</span></p>
+                                </div>
+                                <div class="listing-actions">
+                                    <button class="reserve-room-button" type="button">Request to Rent</button>
+                                    <button class="reserve-listing-button" type="button">Reserve</button>
+                                    <button class="listing-details-button" type="button">View Details</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="campus-view-room" data-location="near uclm" data-map-query="Near UCLM, Cebu, Philippines" data-price="2800" data-type="single" data-amenities="wifi ac">
+                            <img src="roomm2.jpg" alt="Furnished room with large windows and beds" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Red-Curtain Bedroom</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Near UCLM</p><p class="listing-rating" aria-label="Rated 4.6 out of 5">★★★★★ <span>(4.6)</span></p></div><p class="listing-price">₱2,800 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="green-haven-dorm" data-location="mandaue city" data-map-query="Mandaue City, Cebu, Philippines" data-price="2200" data-type="shared" data-amenities="wifi laundry">
+                            <img src="student-dormitory.png" alt="Bright empty room with a window overlooking greenery" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Garden-View Room</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Mandaue City</p><p class="listing-rating" aria-label="Rated 4.4 out of 5">★★★★★ <span>(4.4)</span></p></div><p class="listing-price">₱2,200 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="maguikay-studio" data-location="maguikay" data-map-query="Maguikay, Mandaue City, Cebu, Philippines" data-price="5200" data-type="unit" data-amenities="wifi ac laundry">
+                            <img src="roomm4.jpeg" alt="Private room with a single bed, desk, and ceiling fan" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Single-Bed Study Room</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Maguikay</p><p class="listing-rating" aria-label="Rated 4.7 out of 5">★★★★★ <span>(4.7)</span></p></div><p class="listing-price">₱5,200 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="scholars-space" data-location="near uclm" data-map-query="Near UCLM, Cebu, Philippines" data-price="3500" data-type="shared" data-amenities="wifi ac laundry">
+                            <img src="roomm3.jpe" alt="Bunk bed room with yellow curtains" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Yellow-Curtain Bunk Room</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Near UCLM</p><p class="listing-rating" aria-label="Rated 4.8 out of 5">★★★★★ <span>(4.8)</span></p></div><p class="listing-price">₱3,500 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="quiet-corner" data-location="mandaue city" data-map-query="Mandaue City, Cebu, Philippines" data-price="4200" data-type="single" data-amenities="wifi ac">
+                            <img src="homepage-room.webp" alt="Quiet private room with natural daylight" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Quiet Corner</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Mandaue City</p><p class="listing-rating" aria-label="Rated 4.5 out of 5">★★★★★ <span>(4.5)</span></p></div><p class="listing-price">₱4,200 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <article class="lodging-card" data-listing-id="budget-bunks" data-location="maguikay" data-map-query="Maguikay, Mandaue City, Cebu, Philippines" data-price="1800" data-type="shared" data-amenities="wifi laundry">
+                            <img src="roomm1.jpg" alt="Affordable shared bunk bed room" loading="lazy">
+                            <div class="lodging-card-copy">
+                                <div class="lodging-card-title"><div><h2>Affordable Bunk Bed Room</h2><p class="listing-location"><span aria-hidden="true">⌖</span> Maguikay</p><p class="listing-rating" aria-label="Rated 4.1 out of 5">★★★★★ <span>(4.1)</span></p></div><p class="listing-price">₱1,800 <span>/mo</span></p></div>
+                                <div class="listing-actions"><button class="reserve-room-button" type="button">Request to Rent</button><button class="reserve-listing-button" type="button">Reserve</button><button class="listing-details-button" type="button">View Details</button></div>
+                            </div>
+                        </article>
+                        <p class="no-results" id="no-results" hidden>No places match those filters. Try changing your search.</p>
+                        <nav class="lodging-pagination" id="lodging-pagination" aria-label="Lodging result pages"></nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="map-dialog" id="location-dialog" aria-labelledby="map-dialog-title">
+        <div class="map-dialog-content">
+            <header class="map-dialog-header">
+                <div>
+                    <p class="eyebrow">View details</p>
+                    <h2 id="map-dialog-title">Listing details</h2>
+                </div>
+                <button class="map-dialog-close" type="button" aria-label="Close map">&times;</button>
+            </header>
+            <section class="listing-detail-summary" id="listing-detail-summary" aria-label="Listing details">
+                <img id="listing-detail-image" src="" alt="">
+                <div>
+                    <p class="map-location-description" id="map-location-description"></p>
+                    <p id="listing-detail-overview"></p>
+                    <p id="listing-detail-type"></p>
+                    <p id="listing-detail-price"></p>
+                    <p id="listing-detail-rating"></p>
+                    <p id="listing-detail-amenities"></p>
+                </div>
+            </section>
+            <iframe id="location-map" title="Map showing the approximate listing area" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <footer class="map-dialog-actions">
+                <a id="open-map-link" href="#" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+                <a id="chat-owner-link" href="chat.html">Chat with owner</a>
+            </footer>
+        </div>
+    </dialog>
+
+    <dialog class="map-dialog reservation-dialog" id="reservation-dialog" aria-labelledby="reservation-dialog-title">
+        <div class="map-dialog-content">
+            <header class="map-dialog-header">
+                <div>
+                    <p class="eyebrow" id="reservation-intent-label">Rental request</p>
+                    <h2 id="reservation-dialog-title">Request to Rent</h2>
+                </div>
+                <button class="map-dialog-close" type="button" aria-label="Close reservation form">&times;</button>
+            </header>
+            <p class="reservation-listing" id="reservation-listing"></p>
+            <p class="reservation-listing" id="reservation-account"></p>
+            <p class="reservation-disclaimer" id="reservation-disclaimer">Your request will be sent to the owner in RENTME chat. It is not confirmed until the owner responds.</p>
+            <form class="reservation-form" id="reservation-form">
+                <label class="reservation-field">
+                    Contact number
+                    <input type="tel" name="phone" autocomplete="tel" maxlength="30" required>
+                </label>
+                <div class="reservation-dates">
+                    <label class="reservation-field">
+                        Move-in date
+                        <input type="date" name="checkin" id="reservation-checkin" required>
+                    </label>
+                    <label class="reservation-field">
+                        Move-out date
+                        <input type="date" name="checkout" id="reservation-checkout" required>
+                    </label>
+                </div>
+                <button class="reserve-submit" id="reservation-submit" type="submit">Send request and open chat</button>
+            </form>
+            <p class="reservation-status" id="reservation-status" aria-live="polite"></p>
+            <p class="reservation-payment-note" id="reservation-payment-note" hidden>Prototype only: a ₱500 reservation payment is recorded after owner approval. No money is transferred.</p>
+        </div>
+    </dialog>
+
+    <footer class="lodging-footer">
+        <div class="section-container">
+            <span>© 2026 RENTME. All rights reserved.</span>
+            <a href="index.html#contact">Need help? Contact us</a>
+        </div>
+    </footer>
+
+    <script src="rentme-data.js?v=1"></script>
+    <script>
+        (async function initializeLodging() {
+        const searchForm = document.querySelector("#lodging-search");
+        const resultsElement = document.querySelector(".lodging-results");
+        const { user: currentUser } = await RentMeAPI.request("/api/auth/me");
+        const { rooms } = await RentMeAPI.request("/api/rooms");
+        const existingCards = new Map([...document.querySelectorAll(".lodging-card")].map((card) => [card.dataset.listingId, card]));
+        const availableRoomIds = new Set(rooms.map((room) => room.id));
+        for (const [listingId, card] of existingCards) {
+            if (!availableRoomIds.has(listingId)) card.remove();
+        }
+        const locationSelect = searchForm.elements.location;
+        const knownLocations = new Set([...locationSelect.options].map((option) => option.value.toLowerCase()));
+        for (const location of [...new Set(rooms.map((room) => room.location))].sort()) {
+            if (knownLocations.has(location.toLowerCase())) continue;
+            const option = document.createElement("option");
+            option.value = location;
+            option.textContent = location;
+            locationSelect.append(option);
+            knownLocations.add(location.toLowerCase());
+        }
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[character]);
+
+        for (const room of rooms) {
+            const existingCard = existingCards.get(room.id);
+            if (existingCard) {
+                existingCard.dataset.location = room.location.toLowerCase();
+                existingCard.dataset.mapQuery = `${room.location}, Cebu, Philippines`;
+                existingCard.dataset.price = String(room.monthlyPrice);
+                existingCard.dataset.type = room.propertyType.toLowerCase().includes("unit") ? "unit" : room.propertyType.toLowerCase().includes("shared") ? "shared" : "single";
+                existingCard.dataset.description = room.description;
+                existingCard.dataset.ownerId = room.ownerId;
+                existingCard.dataset.ownerName = room.ownerName;
+                continue;
+            }
+            const card = document.createElement("article");
+            card.className = "lodging-card";
+            card.dataset.listingId = room.id;
+            card.dataset.location = room.location.toLowerCase();
+            card.dataset.mapQuery = `${room.location}, Cebu, Philippines`;
+            card.dataset.price = String(room.monthlyPrice);
+            card.dataset.type = room.propertyType.toLowerCase().includes("unit") ? "unit" : "single";
+            card.dataset.amenities = "";
+            card.dataset.description = room.description;
+            card.dataset.ownerId = room.ownerId;
+            card.dataset.ownerName = room.ownerName;
+            card.innerHTML = `<img src="${escapeHtml(room.imageUrl)}" alt="${escapeHtml(room.name)}" loading="lazy">
+                <div class="lodging-card-copy"><div class="lodging-card-title"><div>
+                    <h2>${escapeHtml(room.name)}</h2>
+                    <p class="listing-location"><span aria-hidden="true">⌖</span> ${escapeHtml(room.location)}</p>
+                    <p class="listing-rating">New listing</p></div>
+                    <p class="listing-price">₱${Number(room.monthlyPrice).toLocaleString()} <span>/mo</span></p>
+                </div><div class="listing-actions">
+                    <button class="reserve-room-button" type="button">Request to Rent</button>
+                    <button class="reserve-listing-button" type="button">Reserve</button>
+                    <button class="listing-details-button" type="button">View Details</button>
+                </div></div>`;
+            resultsElement.insertBefore(card, document.querySelector("#no-results"));
+        }
+        const cards = [...document.querySelectorAll(".lodging-card")];
+        const resultsCount = document.querySelector("#results-count");
+        const noResults = document.querySelector("#no-results");
+        const locationDialog = document.querySelector("#location-dialog");
+        const mapDialogTitle = document.querySelector("#map-dialog-title");
+        const mapLocationDescription = document.querySelector("#map-location-description");
+        const locationMap = document.querySelector("#location-map");
+        const openMapLink = document.querySelector("#open-map-link");
+        const chatOwnerLink = document.querySelector("#chat-owner-link");
+        const listingDetailImage = document.querySelector("#listing-detail-image");
+        const listingDetailOverview = document.querySelector("#listing-detail-overview");
+        const listingDetailType = document.querySelector("#listing-detail-type");
+        const listingDetailPrice = document.querySelector("#listing-detail-price");
+        const listingDetailRating = document.querySelector("#listing-detail-rating");
+        const listingDetailAmenities = document.querySelector("#listing-detail-amenities");
+        const reservationDialog = document.querySelector("#reservation-dialog");
+        const reservationDialogTitle = document.querySelector("#reservation-dialog-title");
+        const reservationIntentLabel = document.querySelector("#reservation-intent-label");
+        const reservationDisclaimer = document.querySelector("#reservation-disclaimer");
+        const reservationForm = document.querySelector("#reservation-form");
+        const reservationAccount = document.querySelector("#reservation-account");
+        const reservationSubmit = document.querySelector("#reservation-submit");
+        const reservationListing = document.querySelector("#reservation-listing");
+        const reservationCheckin = document.querySelector("#reservation-checkin");
+        const reservationCheckout = document.querySelector("#reservation-checkout");
+        const reservationStatus = document.querySelector("#reservation-status");
+        const reservationPaymentNote = document.querySelector("#reservation-payment-note");
+        const pagination = document.querySelector("#lodging-pagination");
+        const pageSize = 3;
+        let currentPage = 1;
+        let reservationIntent = "rental";
+        let selectedListingCard = null;
+
+        function renderPagination(totalMatches) {
+            const pageCount = Math.ceil(totalMatches / pageSize);
+            if (pageCount <= 1) {
+                pagination.innerHTML = "";
+                return;
+            }
+
+            let markup = `<button type="button" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""} aria-label="Previous page">Previous</button>`;
+            for (let page = 1; page <= pageCount; page += 1) {
+                markup += `<button type="button" data-page="${page}" ${page === currentPage ? 'class="is-current" aria-current="page"' : ""}>${page}</button>`;
+            }
+            markup += `<button type="button" data-page="${currentPage + 1}" ${currentPage === pageCount ? "disabled" : ""} aria-label="Next page">Next</button>`;
+            pagination.innerHTML = markup;
+        }
+
+        function filterLodging() {
+            const formData = new FormData(searchForm);
+            const location = String(formData.get("location") || "").toLowerCase();
+            const prices = formData.getAll("price").map(String);
+            const types = formData.getAll("type").map(String);
+            const amenities = formData.getAll("amenity").map(String);
+            const matchingCards = [];
+
+            for (const card of cards) {
+                const price = Number(card.dataset.price);
+                const matchesPrice = prices.length === 0 || prices.some((range) => {
+                    const [minimum, maximum] = range.split("-").map(Number);
+                    return price >= minimum && price <= maximum;
+                });
+                const cardAmenities = card.dataset.amenities.split(" ");
+                const matches = (!location || card.dataset.location.includes(location))
+                    && matchesPrice
+                    && (types.length === 0 || types.includes(card.dataset.type))
+                    && amenities.every((amenity) => cardAmenities.includes(amenity));
+
+                if (matches) matchingCards.push(card);
+            }
+
+            const visibleCount = matchingCards.length;
+            const pageCount = Math.ceil(visibleCount / pageSize);
+            currentPage = Math.min(currentPage, Math.max(1, pageCount));
+            const pageStart = (currentPage - 1) * pageSize;
+            const pageEnd = pageStart + pageSize;
+
+            for (const card of cards) {
+                const cardIndex = matchingCards.indexOf(card);
+                card.hidden = cardIndex < 0 || cardIndex < pageStart || cardIndex >= pageEnd;
+            }
+
+            resultsCount.textContent = `${visibleCount} ${visibleCount === 1 ? "place" : "places"} to explore`;
+            noResults.hidden = visibleCount > 0;
+            renderPagination(visibleCount);
+        }
+
+        searchForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            currentPage = 1;
+            filterLodging();
+        });
+        searchForm.addEventListener("change", () => {
+            currentPage = 1;
+            filterLodging();
+        });
+        document.querySelector(".lodging-filters").addEventListener("change", () => {
+            currentPage = 1;
+            filterLodging();
+        });
+        searchForm.addEventListener("reset", () => {
+            currentPage = 1;
+            requestAnimationFrame(filterLodging);
+        });
+        pagination.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-page]");
+            if (!button || button.disabled) return;
+            currentPage = Number(button.dataset.page);
+            filterLodging();
+            document.querySelector(".lodging-results").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        filterLodging();
+
+        document.querySelector(".lodging-results").addEventListener("click", (event) => {
+            const button = event.target.closest(".listing-details-button");
+            if (!button) return;
+
+            const card = button.closest(".lodging-card");
+            const listingName = card.querySelector("h2").textContent;
+            const mapQuery = card.dataset.mapQuery;
+            const encodedQuery = encodeURIComponent(mapQuery);
+            const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
+
+            mapDialogTitle.textContent = listingName;
+            mapLocationDescription.textContent = `Approximate location: ${mapQuery}`;
+            listingDetailImage.src = card.querySelector("img").src;
+            listingDetailImage.alt = card.querySelector("img").alt;
+            listingDetailOverview.textContent = card.dataset.description || "A student-friendly place to stay near school.";
+            const roomTypes = { single: "Single room", shared: "Shared room", unit: "Unit / apartment" };
+            listingDetailType.textContent = `Room type: ${roomTypes[card.dataset.type] || card.dataset.type}`;
+            listingDetailPrice.textContent = `₱${Number(card.dataset.price).toLocaleString()} per month`;
+            listingDetailRating.textContent = `Listing rating: ${card.querySelector(".listing-rating").textContent.trim()}`;
+            listingDetailAmenities.textContent = `Amenities: ${card.dataset.amenities.split(" ").map((amenity) => amenity.toUpperCase()).join(", ") || "Not specified"}`;
+            locationMap.src = `https://maps.google.com/maps?q=${encodedQuery}&output=embed`;
+            openMapLink.href = mapSearchUrl;
+            chatOwnerLink.href = `chat.html?roomId=${encodeURIComponent(card.dataset.listingId)}`;
+            locationDialog.showModal();
+        });
+
+        document.querySelector(".lodging-results").addEventListener("click", (event) => {
+            const button = event.target.closest(".reserve-room-button, .reserve-listing-button");
+            if (!button) return;
+            if (!currentUser) {
+                window.location.href = "login.html?account=student&returnTo=findlodging.html";
+                return;
+            }
+
+            const card = button.closest(".lodging-card");
+            selectedListingCard = card;
+            const listingName = card.querySelector("h2").textContent;
+            const price = card.querySelector(".listing-price").textContent.trim();
+            const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            reservationIntent = button.classList.contains("reserve-listing-button") ? "reservation" : "rental";
+
+            reservationIntentLabel.textContent = reservationIntent === "reservation" ? "Reservation request" : "Rental request";
+            reservationDialogTitle.textContent = reservationIntent === "reservation" ? "Reserve a Room" : "Request to Rent";
+            reservationDisclaimer.textContent = reservationIntent === "reservation"
+                ? "Send your reservation request to the owner in RENTME chat. A ₱500 reservation fee is due after approval."
+                : "Send your rental request to the owner in RENTME chat. It is not confirmed until the owner responds.";
+            reservationSubmit.textContent = reservationIntent === "reservation"
+                ? "Send reservation request and open chat"
+                : "Send rental request and open chat";
+
+            reservationForm.reset();
+            reservationAccount.textContent = currentUser ? `Requesting as ${currentUser.name} (${currentUser.email})` : "";
+            reservationForm.elements.phone.value = currentUser && currentUser.phone ? currentUser.phone : "";
+            reservationListing.textContent = `${listingName} — ${price}`;
+            reservationStatus.textContent = "";
+            reservationPaymentNote.hidden = reservationIntent !== "reservation";
+            reservationCheckin.min = today;
+            reservationCheckout.min = today;
+            reservationDialog.showModal();
+        });
+
+        reservationCheckin.addEventListener("change", () => {
+            reservationCheckout.min = reservationCheckin.value || reservationCheckin.min;
+            if (reservationCheckout.value && reservationCheckout.value <= reservationCheckin.value) {
+                reservationCheckout.value = "";
+            }
+        });
+
+        reservationForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            reservationCheckout.setCustomValidity(
+                reservationCheckout.value <= reservationCheckin.value ? "Check-out must be after check-in." : ""
+            );
+            if (!reservationForm.reportValidity()) return;
+
+            const submitButton = reservationForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            reservationStatus.textContent = "";
+            try {
+                const endpoint = reservationIntent === "reservation" ? "/api/reservations" : "/api/rental-requests";
+                const result = await RentMeAPI.request(endpoint, {
+                    method: "POST",
+                    body: {
+                        roomId: selectedListingCard.dataset.listingId,
+                        checkIn: reservationCheckin.value,
+                        checkOut: reservationCheckout.value,
+                        phone: reservationForm.elements.phone.value.trim()
+                    }
+                });
+                window.location.href = `chat.html?conversation=${encodeURIComponent(result.conversationId)}`;
+            } catch (error) {
+                reservationStatus.textContent = error.message;
+                submitButton.disabled = false;
+            }
+        });
+
+        locationDialog.querySelector(".map-dialog-close").addEventListener("click", () => locationDialog.close());
+        locationDialog.addEventListener("click", (event) => {
+            if (event.target === locationDialog) locationDialog.close();
+        });
+        reservationDialog.querySelector(".map-dialog-close").addEventListener("click", () => reservationDialog.close());
+        reservationDialog.addEventListener("click", (event) => {
+            if (event.target === reservationDialog) reservationDialog.close();
+        });
+        filterLodging();
+        }()).catch((error) => {
+            document.querySelector("#results-count").textContent = `Unable to load rooms: ${error.message}`;
+            document.querySelector("#no-results").hidden = false;
+        });
+    </script>
+    <script src="auth.js?v=6"></script>
+</body>
+</html>

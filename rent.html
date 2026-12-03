@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request admin approval to add a room or unit to RENTME.">
+    <meta name="theme-color" content="#1A428A">
+    <title>Request a New Unit | RENTME</title>
+    <link rel="stylesheet" href="style.css?v=29">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html#home" aria-label="RENTME home">
+                <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M5.5 22.2 24 7l18.5 15.2M11 20v20h26V20M20 40V27h8v13" />
+                </svg>
+                <span class="brand-wordmark">
+                    <strong>RENTME</strong>
+                    <small>Your Budget, Your Place.</small>
+                </span>
+            </a>
+            <button class="mobile-menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="findlodging.html">Find Lodging</a>
+                <a class="nav-link is-current" id="owner-rent-nav" href="rent.html" aria-current="page" hidden>Rent Out</a>
+                <a class="nav-link" href="aboutus.html">About Us</a>
+                <a class="nav-link" href="tips.html">Tips for Students</a>
+                <a class="nav-link" href="contact.html">Contact Us</a>
+                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link" id="login-nav" href="login.html">Log In</a>
+                <a class="nav-link" id="logout-nav" href="index.html" hidden>Log Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+        <a class="mobile-bottom-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2"/><path d="M5.5 9.8V20h13V9.8M9.5 20v-6h5v6"/></svg><span>Home</span></a>
+        <a class="mobile-bottom-link" href="findlodging.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m14.5 14.5 5 5"/></svg><span>Find</span></a>
+        <a class="mobile-bottom-link" href="aboutus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.3v.2"/></svg><span>About</span></a>
+        <button class="mobile-bottom-link" id="mobile-more-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Menu</span></button>
+    </nav>
+
+    <main id="main-content" tabindex="-1" data-owner-only hidden>
+        <section class="rent-page" aria-labelledby="rent-title">
+            <div class="rent-container">
+                <header class="lodging-heading">
+                    <p class="eyebrow">Have a place for a student?</p>
+                    <h1 id="rent-title">Request a New Unit</h1>
+                    <p>Submit your property details for local admin approval before it can be listed in this browser.</p>
+                </header>
+
+                <form class="owner-listing-form" id="owner-listing-form">
+                    <div class="owner-form-grid">
+                        <label class="reservation-field">
+                            Listing title
+                            <input type="text" name="name" maxlength="80" placeholder="e.g. Furnished room near campus" required>
+                        </label>
+                        <label class="reservation-field">
+                            Property type
+                            <select name="propertyType" required>
+                                <option value="Room">Room</option>
+                                <option value="Unit / apartment">Unit / apartment</option>
+                            </select>
+                        </label>
+                        <label class="reservation-field">
+                            Location
+                            <input type="text" name="location" maxlength="120" placeholder="City, neighborhood, or nearby school" required>
+                        </label>
+                        <label class="reservation-field">
+                            Monthly rent (₱)
+                            <input type="number" name="monthlyPrice" min="1" step="1" inputmode="numeric" required>
+                        </label>
+                        <label class="reservation-field">
+                            Photo of the place
+                            <input type="file" id="listing-image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                        </label>
+                        <label class="reservation-field owner-form-wide">
+                            Property details
+                            <textarea name="description" rows="5" maxlength="1000" placeholder="Describe the space, amenities, availability, and any rental terms." required></textarea>
+                        </label>
+                    </div>
+                    <p class="owner-form-note">This prototype saves requests in this browser. Approved rooms appear in the lodging list on this browser only.</p>
+                    <button class="reserve-submit" type="submit">Submit Unit Request to Admin</button>
+                    <p class="reservation-status" id="listing-status" aria-live="polite"></p>
+                </form>
+
+                <section class="portal-card owner-rent-card" aria-labelledby="owner-rooms-title">
+                    <h2 id="owner-rooms-title">Your rooms</h2>
+                    <div id="owner-room-list"><p class="portal-muted">Loading your rooms…</p></div>
+                </section>
+
+                <section class="portal-card owner-rent-card" aria-labelledby="owner-requests-title">
+                    <h2 id="owner-requests-title">Your unit requests</h2>
+                    <div class="listing-request-history" id="listing-request-history" aria-label="Your submitted unit requests"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="lodging-footer">
+        <div class="section-container">
+            <span>© 2026 RENTME. All rights reserved.</span>
+            <a href="index.html#contact">Need help? Contact us</a>
+        </div>
+    </footer>
+
+    <script src="rentme-data.js?v=1"></script>
+    <script>
+        const ownerListingForm = document.querySelector("#owner-listing-form");
+        const listingImage = document.querySelector("#listing-image");
+        const listingStatus = document.querySelector("#listing-status");
+        const listingRequestHistory = document.querySelector("#listing-request-history");
+        const ownerRoomList = document.querySelector("#owner-room-list");
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            })[character]);
+        }
+
+        async function renderListingRequests() {
+            const data = await RentMeAPI.request("/api/owner/dashboard");
+            ownerRoomList.innerHTML = data.rooms.length
+                ? `<div class="portal-room-list">${data.rooms.map((room) => `<form class="portal-room-editor" data-room-id="${escapeHtml(room.id)}">
+                    <label>Room name<input name="name" value="${escapeHtml(room.name)}" maxlength="80" required></label>
+                    <label>Location<input name="location" value="${escapeHtml(room.location)}" maxlength="120" required></label>
+                    <label>Monthly rent (₱)<input name="monthlyPrice" type="number" min="1" step="1" value="${Number(room.monthly_price)}" required></label>
+                    <label>Description<textarea name="description" maxlength="1000" required>${escapeHtml(room.description)}</textarea></label>
+                    <p>Availability: <strong>${escapeHtml(room.status)}</strong></p>
+                    <button class="portal-button" type="submit">Save room details</button>
+                </form>`).join("")}</div>`
+                : `<p class="portal-muted">No approved rooms yet. Submit a room request for admin approval.</p>`;
+            listingRequestHistory.innerHTML = data.adminRequests.length
+                ? data.adminRequests.map((request) => `<p><strong>${escapeHtml(request.name)}</strong> · ${escapeHtml(request.status)} <span class="muted-copy">— ${escapeHtml(request.location)}</span></p>`).join("")
+                : `<p class="portal-muted">Your submitted unit requests will appear here.</p>`;
+        }
+
+        renderListingRequests().catch((error) => {
+            listingStatus.textContent = error.message;
+        });
+
+        ownerRoomList.addEventListener("submit", async (event) => {
+            const form = event.target.closest(".portal-room-editor");
+            if (!form) return;
+            event.preventDefault();
+            const data = new FormData(form);
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            listingStatus.textContent = "";
+            try {
+                await RentMeAPI.request(`/api/owner/rooms/${encodeURIComponent(form.dataset.roomId)}`, {
+                    method: "PATCH",
+                    body: {
+                        name: data.get("name"),
+                        description: data.get("description"),
+                        location: data.get("location"),
+                        monthlyPrice: Number(data.get("monthlyPrice"))
+                    }
+                });
+                listingStatus.textContent = "Room details saved.";
+                await renderListingRequests();
+            } catch (error) {
+                listingStatus.textContent = error.message;
+                submitButton.disabled = false;
+            }
+        });
+
+        ownerListingForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!ownerListingForm.reportValidity()) return;
+            const submitButton = ownerListingForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            listingStatus.textContent = "";
+            try {
+                await RentMeAPI.request("/api/owner/admin-requests", {
+                    method: "POST",
+                    body: new FormData(ownerListingForm)
+                });
+                ownerListingForm.reset();
+                listingStatus.textContent = "Room request submitted to the admin for approval.";
+                await renderListingRequests();
+            } catch (error) {
+                listingStatus.textContent = error.message;
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+    <script src="auth.js?v=6"></script>
+</body>
+</html>
